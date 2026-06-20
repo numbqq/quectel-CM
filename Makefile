@@ -21,7 +21,10 @@ QL_CM_DHCP=udhcpc_netlink.c
 QL_CM_DHCP+=${LIBMNL}
 endif
 
-CFLAGS += -Wall -Wextra -Werror -O1 #-s
+CFLAGS += -Wall -Wextra -O1 #-s
+ifeq ($(WERROR),1)
+CFLAGS += -Werror
+endif
 LDFLAGS += -lpthread -ldl -lrt
 
 release: clean qmi-proxy mbim-proxy atc-proxy #qrtr-proxy
